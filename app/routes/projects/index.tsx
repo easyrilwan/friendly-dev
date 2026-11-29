@@ -28,11 +28,6 @@ export async function loader({
   return { projects: data };
 }
 
-// HydrateFallback is rendered while the client loader is running
-export function HydrateFallback() {
-  return <div>Loading...</div>;
-}
-
 export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);

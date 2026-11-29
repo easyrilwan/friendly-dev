@@ -15,11 +15,12 @@ export async function clientLoader({
   if (!res.ok) throw new Response("Project Not Found", { status: 404 });
 
   const project: Project = await res.json();
-
-  console.log(project);
+  // console.log(project);
 
   return project;
 }
+
+clientLoader.hydrate = true as const;
 
 // HydrateFallback is rendered while the client loader is running
 export function HydrateFallback() {
@@ -65,6 +66,7 @@ export default function ProjectDetailsPage({
             })}{" "}
             • {project.category}
           </p>
+           {/* This uses the browser's default locale and formatting preferences. */}
           {/* <p className="mb-4 text-sm text-gray-300">
             {new Date(project.date).toLocaleDateString()} • {project.category}
           </p> */}
