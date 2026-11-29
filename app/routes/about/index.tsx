@@ -30,6 +30,7 @@ export default function AboutPage() {
           <h1 className="mb-2 text-3xl font-bold text-white">
             Hey, I'm Rilwan 👋
           </h1>
+
           <p className="text-lg text-gray-300">
             I'm a passionate web developer and content creator who loves
             building friendly digital experiences and helping others grow into
@@ -41,6 +42,7 @@ export default function AboutPage() {
       {/* Bio Section */}
       <div className="mb-12">
         <h2 className="mb-4 text-2xl font-semibold text-white">My Mission</h2>
+
         <p className="leading-relaxed text-gray-300">
           After turning my life around, I made it my mission to share what I’ve
           learned with others — not just about code, but about building a life
@@ -52,6 +54,7 @@ export default function AboutPage() {
 
       {/* Tech Stack */}
       <h2 className="mb-4 text-2xl font-semibold text-white">🚀 Tech I Use</h2>
+
       <ul className="flex flex-wrap gap-4 text-sm text-gray-300">
         {techLists.map((tech) => (
           <li key={tech} className="rounded-md bg-gray-700 px-3 py-1">
