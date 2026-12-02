@@ -6,7 +6,7 @@
     "excerpt": "Understand useState, useEffect, and custom hooks with real-world examples.",
     "date": "2025-03-01T00:00:00"
   },
-  {
+  { 
     "id": "2",
     "slug": "css-utility-vs-component",
     "title": "Utility-First vs Component-Based CSS",

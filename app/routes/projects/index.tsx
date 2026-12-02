@@ -31,7 +31,7 @@ export async function loader({
 export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 10;
+  const projectsPerPage = 5;
 
   const { projects } = loaderData as { projects: Project[] };
   // console.log(projects);
@@ -76,7 +76,28 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
         ))}
       </div>
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${selectedCategory}-${currentPage}`}
+          layout
+          className="grid gap-6 sm:grid-cols-2"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{
+            duration: 0.3,
+            ease: "easeInOut",
+          }}
+        >
+          {currentProjects.map((project) => (
+            <motion.div key={project.id}>
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* <AnimatePresence mode="wait">
         <motion.div layout className="grid gap-6 sm:grid-cols-2">
           {currentProjects.map((project) => (
             <motion.div key={project.id} layout>
@@ -84,7 +105,7 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
             </motion.div>
           ))}
         </motion.div>
-      </AnimatePresence>
+      </AnimatePresence> */}
 
       {totalPages > 1 && (
         <Pagination
