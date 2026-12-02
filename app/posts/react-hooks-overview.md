@@ -4,6 +4,6 @@ Two of the most commonly used hooks are `useState` and `useEffect`. `useState` e
 
 ## Why Hooks Matter
 
-Hooks drastically reduce boilerplate code and improve the developer experience. Instead of juggling between lifecycle methods in class components, you can now manage everything in a more composable way. This is especially useful when extracting logic into custom hooks, which makes sharing behavior between components much easier.
+ Hooks drastically reduce boilerplate code and improve the developer experience. Instead of juggling between lifecycle methods in class components, you can now manage everything in a more composable way. This is especially useful when extracting logic into custom hooks, which makes sharing behavior between components much easier.
 
 Hooks also lead to better separation of concerns, enabling developers to organize logic by functionality instead of component lifecycle. Whether you're building a small app or a large-scale project, understanding React Hooks is essential to writing modern, maintainable React code.

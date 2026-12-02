@@ -16,12 +16,12 @@ export async function loader({
 }
 
 export default function BlogPage({ loaderData }: Route.ComponentProps) {
-  const { posts } = loaderData; 
+  const { posts } = loaderData;
   // console.log(posts);
 
   return (
     <div className="mx-auto mt-10 max-w-3xl rounded-lg bg-gray-900 p-6">
-      <h2 className="mb-8 text-3xl font-bold">📝 Blog</h2>
+      <h2 className="mb-8 text-3xl font-bold text-white">📝 Blog</h2>
 
       {posts.map((post) => (
         <PostCard key={post.slug} post={post} />

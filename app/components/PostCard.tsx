@@ -7,7 +7,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
     <article className="mb-4 rounded-lg bg-gray-800 p-6 shadow">
       <h3 className="text-2xl font-semibold text-blue-400">{post.title}</h3>
 
-      <p>
+      <p className="text-white">
         {new Date(post.date).toLocaleDateString("en-GB", {
           day: "numeric",
           month: "2-digit",
