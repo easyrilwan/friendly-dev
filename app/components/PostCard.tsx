@@ -10,7 +10,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
       <p className="text-white">
         {new Date(post.date).toLocaleDateString("en-GB", {
           day: "numeric",
-          month: "2-digit",
+          month: "long",
           year: "numeric",
         })}
       </p>

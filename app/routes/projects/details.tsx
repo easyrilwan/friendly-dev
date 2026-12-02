@@ -61,12 +61,12 @@ export default function ProjectDetailsPage({
           <p className="mb-4 text-sm text-gray-700 dark:text-gray-300">
             {new Date(project.date).toLocaleDateString("en-GB", {
               day: "numeric",
-              month: "2-digit",
+              month: "long",
               year: "numeric",
             })}{" "}
             • {project.category}
           </p>
-           {/* This uses the browser's default locale and formatting preferences. */}
+          {/* This uses the browser's default locale and formatting preferences. */}
           {/* <p className="mb-4 text-sm text-gray-300">
             {new Date(project.date).toLocaleDateString()} • {project.category}
           </p> */}

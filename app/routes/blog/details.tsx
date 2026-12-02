@@ -52,7 +52,7 @@ export default function BlogPostDetailsPage({
       <p className="mb-6 text-sm text-gray-400">
         {new Date(postMeta.date).toLocaleDateString("en-GB", {
           day: "numeric",
-          month: "2-digit",
+          month: "long",
           year: "numeric",
         })}
       </p>

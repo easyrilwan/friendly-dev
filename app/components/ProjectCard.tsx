@@ -31,7 +31,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             <span>
               {new Date(project.date).toLocaleDateString("en-GB", {
                 day: "numeric",
-                month: "2-digit",
+                month: "long",
                 year: "numeric",
               })}
             </span>
