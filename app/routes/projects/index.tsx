@@ -31,7 +31,7 @@ export async function loader({
 export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 5;
+  const projectsPerPage = 10;
 
   const { projects } = loaderData as { projects: Project[] };
   // console.log(projects);
