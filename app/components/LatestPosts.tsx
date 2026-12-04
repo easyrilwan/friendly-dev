@@ -26,7 +26,7 @@ export default function LatestPosts({ posts, limit = 3 }: LatestPostsProps) {
             to={`/blog/${post.slug}`}
             className="flex flex-col rounded-lg border border-gray-700 bg-gray-800 p-4 transition hover:shadow-md"
           >
-            <h3 className="mb-1 size-full text-lg font-semibold text-balance text-blue-400">
+            <h3 className="mb-1 text-lg font-semibold text-balance text-blue-400">
               {post.title}
             </h3>
 
