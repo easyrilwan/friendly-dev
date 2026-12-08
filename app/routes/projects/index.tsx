@@ -78,7 +78,7 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
     <>
       <h2 className="mb-8 text-3xl font-bold">🚀 Projects</h2>
 
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mb-8 flex flex-wrap gap-2 sm:justify-normal @max-xs:justify-center">
         {categories.map((category) => (
           <button
             key={category}
@@ -93,26 +93,25 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
         ))}
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={`${selectedCategory}-${currentPage}`}
-          layout
-          className="grid gap-6 sm:grid-cols-2"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -15 }}
-          transition={{
-            duration: 0.3,
-            ease: "easeInOut",
-          }}
-        >
+      <div className="grid gap-6 sm:grid-cols-2">
+        <AnimatePresence mode="popLayout" initial={false}>
           {currentProjects.map((project) => (
-            <motion.div key={project.id}>
+            <motion.div
+              key={project.documentId}
+              layout="position"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{
+                duration: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               <ProjectCard project={project} />
             </motion.div>
           ))}
-        </motion.div>
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
 
       {/* <AnimatePresence mode="wait">
         <motion.div layout className="grid gap-6 sm:grid-cols-2">
@@ -123,7 +122,6 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
           ))}
         </motion.div>
       </AnimatePresence> */}
-
       {totalPages > 1 && (
         <Pagination
           totalPages={totalPages}

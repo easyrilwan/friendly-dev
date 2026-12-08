@@ -11,11 +11,14 @@ export type Project = {
 };
 
 export type PostMeta = {
-  id: string;
+  id: number;
+  documentId: string;
   slug: string;
+  body: string;
   title: string;
   excerpt: string;
-  date: string;
+  date: string | null;
+  image: string;
 };
 
 export type StrapiResponse<T> = {
@@ -48,4 +51,23 @@ export type StrapiProject = {
   date: string | null;
   category: string;
   featured: boolean;
+};
+
+export type StrapiPost = {
+  id: number;
+  documentId: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  date: string | null;
+  image?: {
+    url: string;
+    formats?: {
+      thumbnail?: { url: string };
+      small?: { url: string };
+      medium?: { url: string };
+      large?: { url: string };
+    };
+  };
 };

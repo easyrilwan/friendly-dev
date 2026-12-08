@@ -5,24 +5,44 @@ import type { Route } from "./+types/index";
 import Pagination from "~/components/Pagination";
 import PostCard from "~/components/PostCard";
 import PostFilter from "~/components/PostFilter";
-import type { PostMeta } from "~/types";
+import type { PostMeta, StrapiPost, StrapiResponse } from "~/types";
 
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<{ posts: PostMeta[] }> {
-  const url = new URL("/posts-meta.json", request.url);
+  // const url = new URL("/posts-meta.json", request.url);
 
-  const res = await fetch(url.href, { signal: request.signal });
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/posts?populate=image&sort=date:desc`,
+    {
+      signal: request.signal,
+    },
+  );
 
   if (!res.ok) throw new Error("Failed to fetch data");
 
-  const data: PostMeta[] = await res.json();
+  const json: StrapiResponse<StrapiPost> = await res.json();
 
-  data.sort((a: PostMeta, b: PostMeta) => {
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
+  const posts: PostMeta[] = json.data.map((item) => ({
+    id: item.id,
+    documentId: item.documentId,
+    title: item.title,
+    excerpt: item.excerpt,
+    slug: item.slug,
+    body: item.body,
+    date: item.date,
+    image: item.image?.url
+      ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
+      : "/image/no-image.png",
+  }));
 
-  return { posts: data };
+  // const data: PostMeta[] = await res.json();
+
+  // data.sort((a: PostMeta, b: PostMeta) => {
+  //   return new Date(b.date).getTime() - new Date(a.date).getTime();
+  // });
+
+  return { posts };
 }
 
 export default function BlogPage({ loaderData }: Route.ComponentProps) {
@@ -65,7 +85,7 @@ export default function BlogPage({ loaderData }: Route.ComponentProps) {
         {currentPosts.length === 0 ? (
           <p className="text-center text-gray-400">No Posts Found</p>
         ) : (
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="sync">
             <motion.div
               key={currentPage}
               initial={{ opacity: 0, x: 30 }}
@@ -77,8 +97,8 @@ export default function BlogPage({ loaderData }: Route.ComponentProps) {
               }}
             >
               {currentPosts.map((post) => (
-                <motion.div key={post.id}>
-                  <PostCard key={post.slug} post={post} />
+                <motion.div key={post.documentId}>
+                  <PostCard post={post} />
                 </motion.div>
               ))}
             </motion.div>

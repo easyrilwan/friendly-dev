@@ -50,11 +50,13 @@ export default function BlogPostDetailsPage({
       </h1>
 
       <p className="mb-6 text-sm text-gray-400">
-        {new Date(postMeta.date).toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        })}
+        {postMeta.date
+          ? new Date(postMeta.date).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : "Date unavailable"}
       </p>
 
       <div className="prose prose-invert mb-12 max-w-none text-white">
