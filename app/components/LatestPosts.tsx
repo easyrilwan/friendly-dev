@@ -23,6 +23,7 @@ export default function LatestPosts({ posts, limit = 3 }: LatestPostsProps) {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {latest.map((post) => (
           <Link
+            key={post.slug}
             to={`/blog/${post.slug}`}
             className="flex flex-col rounded-lg border border-gray-700 bg-gray-800 p-4 transition hover:shadow-md"
           >
