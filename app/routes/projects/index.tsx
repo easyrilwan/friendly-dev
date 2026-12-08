@@ -50,7 +50,7 @@ export default function ProjectsPage({ loaderData }: Route.ComponentProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 10;
 
-  const { projects } = loaderData as { projects: Project[] };
+  const { projects } = loaderData;
   // console.log(projects);
 
   // Get Unique Categories

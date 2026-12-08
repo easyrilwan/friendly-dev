@@ -2,37 +2,47 @@ import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router";
 
 import type { Route } from "./+types/details";
-import type { Project } from "~/types";
+import type { Project, StrapiProject, StrapiResponse } from "~/types";
 
-export async function clientLoader({
+export async function loader({
   request,
   params,
-}: Route.ClientLoaderArgs): Promise<Project> {
+}: Route.LoaderArgs): Promise<Project> {
+  const { id } = params;
+
   const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/projects/${params.id}`,
+    `${import.meta.env.VITE_API_URL}/projects?filters[documentId][$eq]=${id}&populate=*`,
+    { signal: request.signal },
   );
 
   if (!res.ok) throw new Response("Project Not Found", { status: 404 });
 
-  const project: Project = await res.json();
+  const json: StrapiResponse<StrapiProject> = await res.json();
+
+  const item = json.data[0];
+
+  const project: Project = {
+    id: item.id,
+    documentId: item.documentId,
+    title: item.title,
+    description: item.description,
+    image: item.image?.url
+      ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
+      : "/image/no-image.png",
+    url: item.url,
+    date: item.date,
+    category: item.category,
+    featured: item.featured,
+  };
   // console.log(project);
 
   return project;
-}
-
-clientLoader.hydrate = true as const;
-
-// HydrateFallback is rendered while the client loader is running
-export function HydrateFallback() {
-  return <div>Loading...</div>;
 }
 
 export default function ProjectDetailsPage({
   loaderData,
 }: Route.ComponentProps) {
   const project = loaderData;
-
-  // console.log(project);
 
   return (
     <>
@@ -59,11 +69,13 @@ export default function ProjectDetailsPage({
           </h1>
 
           <p className="mb-4 text-sm text-gray-700 dark:text-gray-300">
-            {new Date(project.date).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}{" "}
+            {project.date
+              ? new Date(project.date).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
+              : "Date unavailable"}{" "}
             • {project.category}
           </p>
           {/* This uses the browser's default locale and formatting preferences. */}

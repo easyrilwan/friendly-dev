@@ -5,7 +5,7 @@ import type { Project } from "~/types";
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
-      to={`/projects/${project.id}`}
+      to={`/projects/${project.documentId}`}
       className="block h-full transform transition duration-300 hover:scale-[1.02]"
     >
       <div className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-700 bg-gray-800 shadow-sm transition hover:shadow-md">
@@ -29,11 +29,13 @@ export default function ProjectCard({ project }: { project: Project }) {
             <span>{project.category}</span>
 
             <span>
-              {new Date(project.date).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
+              {project.date
+                ? new Date(project.date).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })
+                : "Date unavailable"}{" "}
             </span>
             {/* <span>{new Date(project.date).toLocaleDateString()}</span> */}
           </div>
