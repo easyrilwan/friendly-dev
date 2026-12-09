@@ -8,11 +8,11 @@ type LatestPostsProps = {
 };
 
 export default function LatestPosts({ posts, limit = 3 }: LatestPostsProps) {
-  const sortedPosts = [...posts].sort((a: Post, b: Post) => {
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
+  // const sortedPosts = [...posts].sort((a: Post, b: Post) => {
+  //   return new Date(b.date).getTime() - new Date(a.date).getTime();
+  // });
 
-  const latest = sortedPosts.slice(0, limit);
+  const latest = posts.slice(0, limit);
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">

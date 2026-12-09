@@ -31,7 +31,7 @@ export async function loader({
       },
     ),
     fetch(
-      `${import.meta.env.VITE_API_URL}/posts?sort[date]:desc&populate=image`,
+      `${import.meta.env.VITE_API_URL}/posts?sort[0]=date:desc&populate=image`,
       {
         signal: request.signal,
       },
