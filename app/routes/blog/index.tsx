@@ -32,8 +32,9 @@ export async function loader({
     body: item.body,
     date: item.date,
     image: item.image?.url
-      ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
-      : "/images/no-image.png",
+      ? `${item?.image.url}`
+      : // ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
+        "/images/no-image.png",
   }));
 
   // const data: PostMeta[] = await res.json();
