@@ -2,7 +2,14 @@ import type { Route } from "./+types/index";
 import AboutPreview from "~/components/AboutPreview";
 import FeaturedProjects from "~/components/FeaturedProjects";
 import LatestPosts from "~/components/LatestPosts";
-import type { Post, Project, StrapiProject, StrapiResponse } from "~/types";
+
+import type {
+  Post,
+  Project,
+  StrapiPost,
+  StrapiProject,
+  StrapiResponse,
+} from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -23,14 +30,19 @@ export async function loader({
         signal: request.signal,
       },
     ),
-    fetch(new URL("/posts-meta.json", url), { signal: request.signal }),
+    fetch(
+      `${import.meta.env.VITE_API_URL}/posts?sort[date]:desc&populate=image`,
+      {
+        signal: request.signal,
+      },
+    ),
   ]);
 
   if (!projectRes.ok || !postRes.ok)
     throw new Error("Failed to fetch projects or posts");
 
   const projectJson: StrapiResponse<StrapiProject> = await projectRes.json();
-  const postJson = await postRes.json();
+  const postJson: StrapiResponse<StrapiPost> = await postRes.json();
 
   // const [projects, posts] = await Promise.all([
   //   projectRes.json(),
@@ -51,7 +63,20 @@ export async function loader({
     featured: item.featured,
   }));
 
-  return { projects, posts: postJson };
+  const posts = postJson.data.map((item) => ({
+    id: item.id,
+    documentId: item.documentId,
+    slug: item.slug,
+    title: item.title,
+    excerpt: item.excerpt,
+    body: item.body,
+    date: item.date,
+    image: item.image?.url
+      ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
+      : "/image/no-image.png",
+  }));
+
+  return { projects, posts };
 
   // const res = await fetch(`${import.meta.env.VITE_API_URL}/projects`);
   // const data: Project[] = await res.json();
