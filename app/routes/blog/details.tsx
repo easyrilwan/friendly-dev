@@ -34,7 +34,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     date: item.date,
     image: item.image?.url
       ? `${import.meta.env.VITE_STRAPI_URL}${item?.image.url}`
-      : "/image/no-image.png",
+      : "/images/no-image.png",
   };
 
   // const index: PostMeta[] = await res.json();
