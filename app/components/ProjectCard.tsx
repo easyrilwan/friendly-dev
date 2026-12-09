@@ -34,6 +34,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                     day: "numeric",
                     month: "long",
                     year: "numeric",
+                    weekday: "long",
                   })
                 : "Date unavailable"}{" "}
             </span>

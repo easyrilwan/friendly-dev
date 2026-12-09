@@ -2,7 +2,7 @@ import type { Route } from "./+types/index";
 import AboutPreview from "~/components/AboutPreview";
 import FeaturedProjects from "~/components/FeaturedProjects";
 import LatestPosts from "~/components/LatestPosts";
-import type { PostMeta, Project, StrapiProject, StrapiResponse } from "~/types";
+import type { Post, Project, StrapiProject, StrapiResponse } from "~/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -13,7 +13,7 @@ export function meta({}: Route.MetaArgs) {
 
 export async function loader({
   request,
-}: Route.LoaderArgs): Promise<{ projects: Project[]; posts: PostMeta[] }> {
+}: Route.LoaderArgs): Promise<{ projects: Project[]; posts: Post[] }> {
   const url = new URL(request.url);
 
   const [projectRes, postRes] = await Promise.all([

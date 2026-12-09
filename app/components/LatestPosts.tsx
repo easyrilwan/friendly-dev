@@ -1,14 +1,14 @@
 import { Link } from "react-router";
 
-import type { PostMeta } from "~/types";
+import type { Post } from "~/types";
 
 type LatestPostsProps = {
-  posts: PostMeta[];
+  posts: Post[];
   limit?: number;
 };
 
 export default function LatestPosts({ posts, limit = 3 }: LatestPostsProps) {
-  const sortedPosts = [...posts].sort((a: PostMeta, b: PostMeta) => {
+  const sortedPosts = [...posts].sort((a: Post, b: Post) => {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
 
@@ -36,11 +36,14 @@ export default function LatestPosts({ posts, limit = 3 }: LatestPostsProps) {
             </p>
 
             <span className="mt-auto block text-xs text-gray-400">
-              {new Date(post.date).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
+              {post.date
+                ? new Date(post.date).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    weekday: "long",
+                  })
+                : "Date unavailable"}
             </span>
           </Link>
         ))}

@@ -74,6 +74,7 @@ export default function ProjectDetailsPage({
                   day: "numeric",
                   month: "long",
                   year: "numeric",
+                  weekday: "long",
                 })
               : "Date unavailable"}{" "}
             • {project.category}

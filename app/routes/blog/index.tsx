@@ -5,11 +5,11 @@ import type { Route } from "./+types/index";
 import Pagination from "~/components/Pagination";
 import PostCard from "~/components/PostCard";
 import PostFilter from "~/components/PostFilter";
-import type { PostMeta, StrapiPost, StrapiResponse } from "~/types";
+import type { Post, StrapiPost, StrapiResponse } from "~/types";
 
 export async function loader({
   request,
-}: Route.LoaderArgs): Promise<{ posts: PostMeta[] }> {
+}: Route.LoaderArgs): Promise<{ posts: Post[] }> {
   // const url = new URL("/posts-meta.json", request.url);
 
   const res = await fetch(
@@ -23,12 +23,12 @@ export async function loader({
 
   const json: StrapiResponse<StrapiPost> = await res.json();
 
-  const posts: PostMeta[] = json.data.map((item) => ({
+  const posts: Post[] = json.data.map((item) => ({
     id: item.id,
     documentId: item.documentId,
+    slug: item.slug,
     title: item.title,
     excerpt: item.excerpt,
-    slug: item.slug,
     body: item.body,
     date: item.date,
     image: item.image?.url
