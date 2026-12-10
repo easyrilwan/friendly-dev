@@ -10,6 +10,7 @@
     "json-server": "json-server data/db.json --port 8000"
   },
   "dependencies": {
+    "@formspree/react": "^3.0.0",
     "@react-router/node": "^8.5.1",
     "@react-router/serve": "^8.5.1",
     "@tailwindcss/typography": "^0.5.20",
