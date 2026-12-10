@@ -9,16 +9,18 @@ export default function ContactPage() {
 
   if (state.succeeded) {
     return (
-      <div className="mx-auto mt-12 max-w-3xl rounded-lg bg-gray-900 px-6 py-8 text-center text-white">
-        <h2 className="text-2xl font-bold">Message Sent!</h2>
+      <div className="mx-auto mt-12 max-w-3xl space-y-8 rounded-lg bg-gray-900 px-6 py-8 text-center text-white">
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Message Sent!</h2>
 
-        <p className="mt-3 text-gray-300">
-          Thanks for contacting me. I'll get back to you soon.
-        </p>
+          <p className="text-gray-300">
+            Thanks for contacting me. I'll get back to you soon.
+          </p>
+        </div>
 
         <button
           onClick={() => navigate(-1)}
-          className="inline-block rounded-lg bg-blue-600 px-6 py-2 text-white transition hover:bg-blue-700"
+          className="inline-block cursor-pointer rounded-lg bg-blue-600 px-6 py-2 text-white transition hover:bg-blue-700"
         >
           ← Back to Contact Page
         </button>
@@ -128,7 +130,7 @@ export default function ContactPage() {
         <button
           type="submit"
           disabled={state.submitting}
-          className="w-full rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full cursor-pointer rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.submitting ? "Sending..." : "Send Message"}
         </button>
